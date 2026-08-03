@@ -6,16 +6,18 @@
   "type": "module",
   "scripts": {
     "start": "node Backend/server",
-    "dev": "node --watch Backend/server"
+    "dev": "node --env-file=.env --watch-path=.env --watch Backend/server.js"
   },
   "author": "Erneste IZERE NEZA",
   "license": "MIT",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "chalk": "^5.6.2",
     "colors": "^1.4.0",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-async-handler": "^1.2.0",
+    "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.5.0",
     "mongoose": "^9.9.1"
   }

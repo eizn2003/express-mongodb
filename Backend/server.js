@@ -4,6 +4,7 @@ import chalk from "chalk";
 import { errorHandler } from "./Middleware/errorHandler.js";
 import { connectDB } from "./config/db.js";
 import goalsRouter from "./Routes/goalsRoute.js";
+import usersRouter from './Routes/usersRoute.js'
 
 connectDB();
 
@@ -14,6 +15,7 @@ app.use(express.json());
 app.use(urlencoded({ extended: false }));
 
 app.use("/api/goals", goalsRouter);
+app.use("/api/users", usersRouter);
 
 app.use(errorHandler);
 

@@ -2,15 +2,20 @@ import { Timestamp } from "mongodb";
 import mongoose from "mongoose";
 
 const goalSchema = mongoose.Schema(
-  {
-    text: {
-      type: String,
-      required: [true, "Text is required"],
-    },
-  },
-  {
-    timestamps: true,
-  },
+	{
+		user: {
+			type: mongoose.Schema.Types.ObjectId,
+			required: true,
+			ref: "User",
+		},
+		text: {
+			type: String,
+			required: [true, "Text is required"],
+		},
+	},
+	{
+		timestamps: true,
+	},
 );
 
 export const Goal = mongoose.model("Goal", goalSchema);
